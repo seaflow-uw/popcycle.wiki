@@ -15,5 +15,5 @@ run on jeremy's desktop (faster than machine that will be used during cruise)
 
 |                 | insert (in tuples/second) | fetch file (select * from t where file = 'name') (in seconds) |
 |-----------------|---------------------------|---------------------------------------------------------------|
-| no indexes      |                           |                                                               |
+| no indexes      |          45053.39         |                             ~30s                              |
 | index on (file) |                           |                                                               |
