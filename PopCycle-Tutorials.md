@@ -45,13 +45,13 @@ Similar to the setFilterParams function, setFilterParams saves the gating parame
 
 # EVALUATION
 
-Now that the filter and gating parameters are set, popcycle will apply these filter and gating parameters for every new evt files collected by the instrument and generate aggregate statistics for each population. All these steps are wrapped into one single function:
+Now that the filter and gating parameters are set, clic PLAY! popcycle will apply the filter and gating parameters for every new evt files collected by the instrument and generate aggregate statistics for each population. All these steps are wrapped into one single function:
 
 <code> evaluate.last.evt() </code>
 
 
 
-This wrapping function performs the following steps:
+Here are the 6 steps that the wrapping function is performing. This is for your information but you don't need to execute each of these steps, <code> evaluate.last.evt() </code> is doing it for you!
 
 1) First, popcycle loads the filter parameters
 
