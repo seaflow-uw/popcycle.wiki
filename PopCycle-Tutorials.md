@@ -49,7 +49,9 @@ Now that the filter and gating parameters are set, popcycle will apply these fil
 
 > evaluate.last.evt() 
 
-Here are the details of the different steps that this function is performing:
+
+
+This wrapping function performs the following steps:
 
 1) First, popcycle loads the filter parameters
 > params <- read.csv(paste(param.filter.location,"filter.csv", sep='/'))
