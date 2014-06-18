@@ -21,7 +21,7 @@ WARNINGS: The setup.sh has created a popcycle directory in ~/popcycle. This is d
 
 <code> evt <- readSeaflow(paste(evt.location, evt.file, sep='/')) </code> load the evt file
 
-<code> notch <- best.filter.notch(evt, notch=seq(0.1, 1.4, by=0.1),width=0.5, do.plot=TRUE) </code> this function helps you set the best notch. This is not fully tested, so it may not always work.
+<code> notch <- best.filter.notch(evt, notch=seq(0.1, 1.4, by=0.1),width=0.5, do.plot=TRUE) </code> This function helps you set the best notch (it is not fully tested, so it may not always work...)
 
 <code> setFilterParams(notch=notch, width=0.5)</code> Filter opp according the the filter paramters. Note that you can set the notch another value if you think appropriate.
 
