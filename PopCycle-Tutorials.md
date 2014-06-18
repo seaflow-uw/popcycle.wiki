@@ -8,37 +8,37 @@ popcycle pipeline performs 3 different analysis: 1) filtration of Optimally Posi
 3) Set up the paths of the necessary folders. To do so, edit the file globals.R in path/to/popcyle_repository/R/globals.R. 
 
 4) Open the terminal and go to the directory where popcycle is unzipped, and type:
-<code> bash setup.sh </code>
+<code>> bash setup.sh</code>
 
 This creates all the necessary directories, the popcycle database (popcycle.db), and install popcycle as an R package. The setup.R script should also install RSQLite and splancs packages if they are not already installed.
 WARNINGS: The setup.sh has created a popcycle directory in ~/popcycle. This is different from the popcycle repository. 
 
 # Initialization
 1) First step is to set the parameters for the filtration method (notch and width). For this example, we are going to set the gating parameters using the last evt file collected by the instrument. Open an R session and type:
-<code> library(popcycle)</code>
+<code>library(popcycle)</code>
 
-<code> evt.file <- get.latest.file.with.day() </code> name of the latest evt file collected
+<code>evt.file <- get.latest.file.with.day()</code> name of the latest evt file collected
 
-<code> evt <- readSeaflow(paste(evt.location, evt.file, sep='/')) </code> load the evt file
+<code>evt <- readSeaflow(paste(evt.location, evt.file, sep='/'))</code> load the evt file
 
-<code> notch <- best.filter.notch(evt, notch=seq(0.1, 1.4, by=0.1),width=0.5, do.plot=TRUE) </code> This function helps you set the best notch (it is not fully tested, so it may not always work...)
+<code>notch <- best.filter.notch(evt, notch=seq(0.1, 1.4, by=0.1),width=0.5, do.plot=TRUE)</code> This function helps you set the best notch (it is not fully tested, so it may not always work...)
 
-<code> setFilterParams(notch=notch, width=0.5)</code> Filter opp according the the filter paramters. Note that you can set the notch another value if you think appropriate.
+<code>setFilterParams(notch=notch, width=0.5)</code> Filter opp according the the filter paramters. Note that you can set the notch another value if you think appropriate.
 
-The function <code> setFilterParams </code> saves the parameters in ~/popcycle/params/filter/filter.csv. Note that every changes in the filter parameters are automatically saved in the logs (~popcycle/logs/filter/filter.csv).
+The function <code>setFilterParams</code> saves the parameters in ~/popcycle/params/filter/filter.csv. Note that every changes in the filter parameters are automatically saved in the logs (~popcycle/logs/filter/filter.csv).
 
 2) Second step is to set the gating for the different populations. WARNINGS: The order in which you gate the different populations is very important, choose it wisely. The gating has to be performed over optimally positioned particles only, not over an evt file.
 In the R session, type:
 
-<code> opp <- filter.notch(evt, notch=notch, width=0.5) </code>
+<code>opp <- filter.notch(evt, notch=notch, width=0.5)</code>
 
-<code>  setGateParams(opp, popname='beads', para.x='chl_small', para.y='pe') </code> Gating parameters for beads, used as internal standard. This is the first population to be gated
+<code> setGateParams(opp, popname='beads', para.x='chl_small', para.y='pe')</code> Gating parameters for beads, used as internal standard. This is the first population to be gated
 
-<code> setGateParams(opp, popname='synecho', para.x='fsc_small', para.y='pe') </code> Gating parameters for Synechococcus population. This population needs to be gated before you gate Prochlorococcus or picoeukaryote.
+<code>setGateParams(opp, popname='synecho', para.x='fsc_small', para.y='pe')</code> Gating parameters for Synechococcus population. This population needs to be gated before you gate Prochlorococcus or picoeukaryote.
 
-<code> setGateParams(opp, popname='prochloro', para.x='fsc_small', para.y='chl_small') </code> Gating parameters for Prochlorococcus population
+<code>setGateParams(opp, popname='prochloro', para.x='fsc_small', para.y='chl_small')</code> Gating parameters for Prochlorococcus population
 
-<code> setGateParams(opp, popname='picoeuk', para.x='fsc_small', para.y='chl_small') </code> Gating parameters for picoeukaryote population
+<code>setGateParams(opp, popname='picoeuk', para.x='fsc_small', para.y='chl_small')</code> Gating parameters for picoeukaryote population
 
 Similar to the setFilterParams function, setFilterParams saves the gating parameters and order in which the gating was performed in ~/popcycle/params/params.RData, parameters for each population are also separately saved as a .csv file. Note that every changes in the gating parameters are automatically saved in the logs (~popcycle/logs/params/).
 
@@ -47,38 +47,38 @@ Similar to the setFilterParams function, setFilterParams saves the gating parame
 
 Now that the filter and gating parameters are set, clic PLAY! popcycle will apply the filter and gating parameters for every new evt files collected by the instrument and generate aggregate statistics for each population. All these steps are wrapped into one single function:
 
-<code> evaluate.last.evt() </code>
+<code>evaluate.last.evt()</code>
 
 
 
-Here are the 6 steps that the wrapping function is performing. This is for your information but you don't need to execute each of these steps, <code> evaluate.last.evt() </code> is doing it for you!
+Here are the 6 steps that the wrapping function is performing. This is for your information but you don't need to execute each of these steps, <code>evaluate.last.evt()</code> is doing it for you!
 
 1) First, popcycle loads the filter parameters
 
-<code> params <- read.csv(paste(param.filter.location,"filter.csv", sep='/'))</code>
+<code>params <- read.csv(paste(param.filter.location,"filter.csv", sep='/'))</code>
 
 2) Filter opp
 
-<code> opp <- filter.evt(evt, filter.notch, width = params$width, notch = params$notch)</code>
+<code>opp <- filter.evt(evt, filter.notch, width = params$width, notch = params$notch)</code>
 
 3) Upload the opp into the database (and saving the cruise ID and the file name for each particle)
 
-<code> upload.opp(opp.to.db.opp(opp, cruise.id, file.name))</code>
+<code>upload.opp(opp.to.db.opp(opp, cruise.id, file.name))</code>
 
 4) Apply the gating parameters defined by the manual method for each population
 
-<code> vct <- classify.opp(opp, ManualGating) </code> 
+<code>vct <- classify.opp(opp, ManualGating)</code> 
 
 5) Upload the particle assignment into the database (and saving the cruise ID and the file name for each particle).
 
-<code> upload.vct(vct.to.db.vct(vct, cruise.id, file.name, 'Manual Gating'))</code>
+<code>upload.vct(vct.to.db.vct(vct, cruise.id, file.name, 'Manual Gating'))</code>
 
 6) Finally, popcycle will performs aggregate statistics for each population. To calculate cell abundance, we need to know the flow rate and acquisition time of the instrument for each file as well as the opp/evt ratio. Informations related to the instrument are automatically recorded in SeaFlow Log files (.sfl) and stored in a table called 'sfl' in the database. The opp/evt ratio is also stored in a table called 'opp_evt_ratio' in the database. Aggregate statisitics are then calculated and recorded in a table called 'stats' in the database.
 
-<code> insert.stats.for.file(file.name)</code>
+<code>insert.stats.for.file(file.name)</code>
 
 # ReAnalyze previous files
 
-If you changes the filter parameters and need to reanalyze previous files according to these new parameters, use <code> rerun.filter(start.day, start.timestamp, end.day, end.timestamp) </code>. This function will update the 'opp' table in the database, and also update the 'vct' and 'stats' table.
+If you changes the filter parameters and need to reanalyze previous files according to these new parameters, use <code> rerun.filter(start.day, start.timestamp, end.day, end.timestamp)</code>. This function will update the 'opp' table in the database, and also update the 'vct' and 'stats' table.
 
-If you changes the gating parameters and need to reanalyze previous files according to these new parameters, use <code> rerun.gating(start.day, start.timestamp, end.day, end.timestamp) </code>. This function will update the 'vct' and 'stats' table.
+If you changes the gating parameters and need to reanalyze previous files according to these new parameters, use <code> rerun.gating(start.day, start.timestamp, end.day, end.timestamp)</code>. This function will update the 'vct' and 'stats' table.
