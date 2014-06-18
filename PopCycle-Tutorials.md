@@ -45,7 +45,11 @@ Similar to the setFilterParams function, setFilterParams saves the gating parame
 
 # EVALUATION
 
-Now that the filter and gating parameters are set, popcycle will apply these parameters for every new evt files collected by the instrument.
+Now that the filter and gating parameters are set, popcycle will apply these filter and gating parameters for every new evt files collected by the instrument and generate aggregate statistics for each population. All these steps are wrapped into one single function:
+
+> evaluate.last.evt() 
+
+Here are the details of the different steps that this function is performing:
 
 1) First, popcycle loads the filter parameters
 > params <- read.csv(paste(param.filter.location,"filter.csv", sep='/'))
