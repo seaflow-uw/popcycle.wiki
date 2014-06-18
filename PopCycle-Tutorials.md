@@ -77,3 +77,8 @@ Here are the 6 steps that the wrapping function is performing. This is for your 
 
 <code> insert.stats.for.file(file.name)</code>
 
+# ReAnalyze previous files
+
+If you changes the filter parameters and need to reanalyze previous files according to these new parameters, use <code> rerun.filter(start.day, start.timestamp, end.day, end.timestamp) </code>. This function will update the 'opp' table in the database, and also update the 'vct' and 'stats' table.
+
+If you changes the gating parameters and need to reanalyze previous files according to these new parameters, use <code> rerun.gating(start.day, start.timestamp, end.day, end.timestamp) </code>. This function will update the 'vct' and 'stats' table.
