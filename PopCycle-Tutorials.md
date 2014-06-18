@@ -67,7 +67,9 @@ This wrapping function performs the following steps:
 
 4) Apply the gating parameters defined by the manual method for each population
 
-<code> vct <- classify.opp(opp, ManualGating, param.gate.location) </code> (FYI <code>param.gate.location </code> indicate the path where the gating parameters are saved).
+<code> vct <- classify.opp(opp, ManualGating, param.gate.location) </code> 
+
+(<code>param.gate.location </code> indicate the path where the gating parameters are saved).
 
 5) Upload the particle assignment into the database (and saving the cruise ID and the file name for each particle).
 
