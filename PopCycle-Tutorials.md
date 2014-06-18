@@ -8,6 +8,7 @@ popcycle pipeline performs 3 different analysis: 1) filtration of Optimally Posi
 3) Set up the paths of the necessary folders. To do so, edit the file globals.R in path/to/popcyle_repository/R/globals.R. 
 
 4) Open the terminal and go to the directory where popcycle is unzipped, and type:
+
 <code>> bash setup.sh</code>
 
 This creates all the necessary directories, the popcycle database (popcycle.db), and install popcycle as an R package. The setup.R script should also install RSQLite and splancs packages if they are not already installed.
