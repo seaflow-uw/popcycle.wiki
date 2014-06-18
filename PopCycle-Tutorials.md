@@ -64,7 +64,7 @@ Here are the 6 steps that the wrapping function is performing. This is for your 
 
 3) Upload the opp into the database (and saving the cruise ID and the file name for each particle)
 
-<code>upload.opp(opp.to.db.opp(opp, cruise.id, file.name))</code> where file.name represent the filename of the last evt file (using <code>get.latest.file.with.day()</code> function).
+<code>upload.opp(opp.to.db.opp(opp, cruise.id, file.name))</code> where <code>file.name</code> represent the filename of the last evt file (using <code>get.latest.file.with.day()</code> function).
 
 4) Apply the gating parameters defined by the manual method for each population
 
