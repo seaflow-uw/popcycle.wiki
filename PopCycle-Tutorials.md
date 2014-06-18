@@ -36,7 +36,7 @@ In the R session, type:
 
 <code> setGateParams(opp, popname='synecho', para.x='fsc_small', para.y='pe') </code> Gating parameters for Synechococcus population. This population needs to be gated before you gate Prochlorococcus or picoeukaryote.
 
-</code> setGateParams(opp, popname='prochloro', para.x='fsc_small', para.y='chl_small') </code> Gating parameters for Prochlorococcus population
+<code> setGateParams(opp, popname='prochloro', para.x='fsc_small', para.y='chl_small') </code> Gating parameters for Prochlorococcus population
 
 <code> setGateParams(opp, popname='picoeuk', para.x='fsc_small', para.y='chl_small') </code> Gating parameters for picoeukaryote population
 
