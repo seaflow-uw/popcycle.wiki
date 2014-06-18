@@ -18,9 +18,9 @@ WARNINGS: The setup.sh has created a popcycle directory in ~/popcycle. This is d
 1) First step is to set the parameters for the filtration method (notch and width). For this example, we are going to set the gating parameters using the last evt file collected by the instrument. Open an R session and type:
 <code>library(popcycle)</code>
 
-<code>evt.file <- get.latest.file.with.day()</code> name of the latest evt file collected
+<code>file.name <- get.latest.file.with.day()</code> name of the latest evt file collected
 
-<code>evt <- readSeaflow(paste(evt.location, evt.file, sep='/'))</code> load the evt file
+<code>evt <- readSeaflow(paste(evt.location, file.name, sep='/'))</code> load the evt file
 
 <code>notch <- best.filter.notch(evt, notch=seq(0.1, 1.4, by=0.1),width=0.5, do.plot=TRUE)</code> This function helps you set the best notch (it is not fully tested, so it may not always work...)
 
@@ -58,13 +58,13 @@ Here are the 6 steps that the wrapping function is performing. This is for your 
 
 <code>params <- read.csv(paste(param.filter.location,"filter.csv", sep='/'))</code>
 
-2) Filter opp
+2) Filter opp using the <code>filter.notch</code> function
 
 <code>opp <- filter.evt(evt, filter.notch, width = params$width, notch = params$notch)</code>
 
 3) Upload the opp into the database (and saving the cruise ID and the file name for each particle)
 
-<code>upload.opp(opp.to.db.opp(opp, cruise.id, file.name))</code>
+<code>upload.opp(opp.to.db.opp(opp, cruise.id, file.name))</code> where file.name represent the filename of the last evt file (using <code>get.latest.file.with.day()</code> function).
 
 4) Apply the gating parameters defined by the manual method for each population
 
