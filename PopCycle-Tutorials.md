@@ -83,3 +83,20 @@ Here are the 6 steps that the wrapping function is performing. This is for your 
 If you changes the filter parameters and need to reanalyze previous files according to these new parameters, use <code> rerun.filter(start.day, start.timestamp, end.day, end.timestamp)</code>, where <code>start.day</code> and <code>end.day</code> represent the folder name (year_julianday) and <code>start.timestamp</code> and <code>end.timestamp</code> the file name (ISO8601) of the first and last file you want to reanalyze. This function will update the 'opp' table in the database, and also update the 'vct' and 'stats' table.
 
 If you changes the gating parameters and need to reanalyze previous files according to these new parameters, use <code> rerun.gating(start.day, start.timestamp, end.day, end.timestamp)</code>. This function will update the 'vct' and 'stats' table.
+
+
+# ReAnalyze previous cruises (from previous SeaFlow file structure)
+
+## Conversion of sds to sfl file and upload into the 'sfl' table in popcycle.db
+
+1) Open the terminal and go to path/to/popcyle_repository/executable_files
+
+2) type <code>python sds_to_sfl.py path/to/sds.tab path/to/cruise.sfl</code> where <code>path/to/sds.tab</code> is the path to the sds file you want to convert (use the concatenated sds.tab file, not the sds file of each single day), and <code>path/to/cruise.sfl</code> is the path where you want to save the new sfl file.
+
+And then use the sfl uploader to upload the file into the database. To do that, load the fix_sfl library in python and run the bulk upload function:
+
+<code>python </code>
+
+<code>import fix_sfl as fs</code>
+
+<code>fs.insert_file_bulk('path/to/cruise.sfl')</code> where <code>path/to/cruise.sfl</code> is the path of the new sfl file.
