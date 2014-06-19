@@ -85,9 +85,11 @@ If you changes the filter parameters and need to reanalyze previous files accord
 If you changes the gating parameters and need to reanalyze previous files according to these new parameters, use <code> rerun.gating(start.day, start.timestamp, end.day, end.timestamp)</code>. This function will update the 'vct' and 'stats' table.
 
 
-# ReAnalyze previous cruises (from previous SeaFlow file structure)
+# ReAnalyze cruises
 
-## Conversion of sds to sfl file and upload into the 'sfl' table in popcycle.db
+## From previous SeaFlow file structure
+
+### Conversion of sds to sfl file and upload into popcycle.db
 
 1) Open the terminal and go to path/to/popcyle_repository/executable_files
 
@@ -100,3 +102,15 @@ And then use the sfl uploader to upload the file into the database. To do that, 
 <code>import fix_sfl as fs</code>
 
 <code>fs.insert_file_bulk('path/to/cruise.sfl')</code> where <code>path/to/cruise.sfl</code> is the path of the new sfl file.
+
+### Play
+To Filter opp, create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
+1) First, you need to perform the initialization step to set up the filter and gating parameters
+2) Then, type <code>run.filter.v1('path/to/cruise')</code>
+
+If you don't want to redo to filtration step, but still want to create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
+1) First, you need to perform the initialization step to set up the gating parameters
+2) Then, type <code>run.gating.v1('path/to/cruise')</code>
+
+If you only want to upload opp, vct but still want to perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, just type:
+<code>run.stats.v1('path/to/cruise')</code>
