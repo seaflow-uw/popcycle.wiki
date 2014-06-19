@@ -104,7 +104,7 @@ And then use the sfl uploader to upload the file into the database. To do that, 
 <code>fs.insert_file_bulk('path/to/cruise.sfl')</code> where <code>path/to/cruise.sfl</code> is the path of the new sfl file.
 
 ### Play
-1)To Filter opp, create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
+1) To Filter opp, create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
 
 * Initialization step to set up both filter and gating parameters
 
