@@ -104,18 +104,18 @@ And then use the sfl uploader to upload the file into the database. To do that, 
 <code>fs.insert_file_bulk('path/to/cruise.sfl')</code> where <code>path/to/cruise.sfl</code> is the path of the new sfl file.
 
 ### Play
-*To Filter opp, create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
+* To Filter opp, create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
 
-1) Initialization step to set up both filter and gating parameters
+** Initialization step to set up both filter and gating parameters
 
-2) Then, type <code>run.filter.v1('path/to/cruise')</code>
+** Then, type <code>run.filter.v1('path/to/cruise')</code>
 
-*If you don't want to redo to filtration step, but still want to create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
+* If you don't want to redo to filtration step, but still want to create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
 
 1) Initialization step to set up gating parameters
 
 2) Then, type <code>run.gating.v1('path/to/cruise')</code>
 
-*If you only want to upload opp, vct but still want to perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, just type:
+* If you only want to upload opp, vct but still want to perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, just type:
 
 <code>run.stats.v1('path/to/cruise')</code>
