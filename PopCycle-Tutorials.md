@@ -108,7 +108,7 @@ And then use the sfl uploader to upload the file into the database. To do that, 
 
 1) Initialization step to set up both filter and gating parameters
 
-2) type <code>run.filter.v1('path/to/cruise')</code>
+2) Then, type <code>run.filter.v1('path/to/cruise')</code>
 
 * If you don't want to redo to filtration step, but still want to create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
 
