@@ -18,15 +18,19 @@ WARNINGS: The setup.sh has created a popcycle directory in ~/popcycle. This is d
 1) First step is to set the parameters for the filtration method (notch and width). For this example, we are going to set the gating parameters using the last evt file collected by the instrument. Open an R session and type:
 <code>library(popcycle)</code>
 
-<code>file.name <- get.latest.file.with.day()</code> name of the latest evt file collected
+<code>file.name <- get.latest.evt.with.day()</code> name of the latest evt file collected
 
 <code>evt <- readSeaflow(paste(evt.location, file.name, sep='/'))</code> load the evt file
 
 <code>notch <- best.filter.notch(evt, notch=seq(0.1, 1.4, by=0.1),width=0.5, do.plot=TRUE)</code> This function helps you set the best notch (it is not fully tested, so it may not always work...)
 
-<code>setFilterParams(notch=notch, width=0.5)</code> Filter opp according the the filter paramters. Note that you can set the notch another value if you think appropriate.
+To plot the filtration step, use the following function
 
-The function <code>setFilterParams</code> saves the parameters in ~/popcycle/params/filter/filter.csv. Note that every changes in the filter parameters are automatically saved in the logs (~popcycle/logs/filter/filter.csv).
+<code>plot.filter.cytogram(evt, notch=notch, width=0.5)</code>
+
+Once you are satisfy with the filter parameters, save the filter parameters by using this function: 
+<code>setFilterParams(notch=notch, width=0.5)</code> This function saves the parameters in ~/popcycle/params/filter/filter.csv. Note that every changes in the filter parameters are automatically saved in the logs (~popcycle/logs/filter/filter.csv).
+
 
 2) Second step is to set the gating for the different populations. WARNINGS: The order in which you gate the different populations is very important, choose it wisely. The gating has to be performed over optimally positioned particles only, not over an evt file.
 In the R session, type:
@@ -42,6 +46,12 @@ In the R session, type:
 <code>setGateParams(opp, popname='picoeuk', para.x='fsc_small', para.y='chl_small')</code> Gating parameters for picoeukaryote population
 
 Similar to the setFilterParams function, setFilterParams saves the gating parameters and order in which the gating was performed in ~/popcycle/params/params.RData, parameters for each population are also separately saved as a .csv file. Note that every changes in the gating parameters are automatically saved in the logs (~popcycle/logs/params/).
+
+If you want to plot the cytogram with clustered populations, use the following function:
+
+<code>plot.vct.cytogram(opp, para.x='fsc_small', para.y='chl_small')</code> 
+<code>plot.vct.cytogram(opp, para.x='fsc_small', para.y='pe')</code> 
+
 
 
 # Play
@@ -74,9 +84,31 @@ Here are the 6 steps that the wrapping function is performing. This is for your 
 
 <code>upload.vct(vct.to.db.vct(vct, cruise.id, file.name, 'Manual Gating'))</code>
 
-6) Finally, popcycle will performs aggregate statistics for each population. To calculate cell abundance, we need to know the flow rate and acquisition time of the instrument for each file as well as the opp/evt ratio. Informations related to the instrument are automatically recorded in SeaFlow Log files (.sfl) and stored in a table called 'sfl' in the database. The opp/evt ratio is also stored in a table called 'opp_evt_ratio' in the database. Aggregate statisitics are then calculated and recorded in a table called 'stats' in the database.
+6) Finally, popcycle will performs aggregate statistics for each population. To calculate cell abundance, we need to know the flow rate and acquisition time of the instrument for each file as well as the opp/evt ratio. Informations related to the instrument are automatically recorded in SeaFlow Log files (.sfl) and stored in a table called 'sfl' in the database. The opp/evt ratio is also stored in a table called 'opp_evt_ratio' in the database. Aggregate statistics are then calculated and recorded in a table called 'stats' in the database.
 
 <code>insert.stats.for.file(file.name)</code>
+
+# Visualization
+Data generated for every file can be visualize using a set of functions:
+1) To plot the filter steps
+
+<code>plot.filter.cytogram.by.file(file.name)</code>
+
+2) To plot opp
+
+<code>plot.cytogram.by.file(file.name)</code>
+
+3) To plot vct
+
+<code>plot.vct.cytogram.by.file(file.name)</code>
+
+4) To plot cell abundance of a particular population, for instance the cyanobacteria "Synechococcus" on a map or over time
+<code >stat <- get.stat.table()</code> to load the aggregate statistics
+<code> plot.map(stat, pop=popname, param='abundance')</code> 
+<code> plot.time(stat, pop=popname, param='abundance')</code> 
+
+Note that you can plot any columns of the 'stat' table.
+
 
 # ReAnalyze previous files
 
