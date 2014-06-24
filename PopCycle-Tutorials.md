@@ -103,15 +103,21 @@ Data generated for every file can be visualize using a set of functions:
 
 <code>plot.vct.cytogram.by.file(file.name)</code>
 
-4) To plot cell abundance of a particular population, for instance the cyanobacteria "Synechococcus" on a map or over time
+4) To plot aggregate statistics, for instance, cell abundance the cyanobacteria "Synechococcus" population on a map or over time
 
 <code >stat <- get.stat.table()</code> to load the aggregate statistics
 
-<code> plot.map(stat, pop=popname, param='abundance')</code> 
+<code> plot.map(stat, pop='synecho', param='abundance')</code> 
 
-<code> plot.time(stat, pop=popname, param='abundance')</code>
+<code> plot.time(stat, pop='synecho', param='abundance')</code>
 
-Note that you can plot any columns of the 'stat' table.
+But you can plot any parameter/population, just make sure their name match the one in the 'stat' table... 
+
+FYI, type <code>colnames(stat)</code> to know which parameters are available in the 'stat' table,  and <code>unique(stat$pop)</code> to know the name of the different populations.
+
+
+
+
 
 
 # ReAnalyze previous files
