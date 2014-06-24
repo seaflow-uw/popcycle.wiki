@@ -90,6 +90,7 @@ Here are the 6 steps that the wrapping function is performing. This is for your 
 
 # Visualization
 Data generated for every file can be visualize using a set of functions:
+
 1) To plot the filter steps
 
 <code>plot.filter.cytogram.by.file(file.name)</code>
@@ -103,9 +104,12 @@ Data generated for every file can be visualize using a set of functions:
 <code>plot.vct.cytogram.by.file(file.name)</code>
 
 4) To plot cell abundance of a particular population, for instance the cyanobacteria "Synechococcus" on a map or over time
+
 <code >stat <- get.stat.table()</code> to load the aggregate statistics
+
 <code> plot.map(stat, pop=popname, param='abundance')</code> 
-<code> plot.time(stat, pop=popname, param='abundance')</code> 
+
+<code> plot.time(stat, pop=popname, param='abundance')</code>
 
 Note that you can plot any columns of the 'stat' table.
 
