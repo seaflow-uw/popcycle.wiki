@@ -114,11 +114,11 @@ Data generated for every file can be visualize using a set of functions:
 
 4) To plot aggregate statistics, for instance, cell abundance the cyanobacteria "Synechococcus" population on a map or over time
 
-<code >stat <- get.stat.table()</code> to load the aggregate statistics
+<code>stat <- get.stat.table()</code> to load the aggregate statistics
 
-<code> plot.map(stat, pop='synecho', param='abundance')</code> 
+<code>plot.map(stat, pop='synecho', param='abundance')</code> 
 
-<code> plot.time(stat, pop='synecho', param='abundance')</code>
+<code>plot.time(stat, pop='synecho', param='abundance')</code>
 
 But you can plot any parameter/population, just make sure their name match the one in the 'stat' table... 
 
