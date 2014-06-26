@@ -47,11 +47,11 @@ In the R session, type:
 
 Similar to the setFilterParams function, setFilterParams saves the gating parameters and order in which the gating was performed in ~/popcycle/params/params.RData, parameters for each population are also separately saved as a .csv file. Note that every changes in the gating parameters are automatically saved in the logs (~popcycle/logs/params/).
 
-To cluster the different population according to your manual gating, type:
+3) To cluster the different population according to your manual gating, type:
 
 <code>vct <- classify.opp(opp, ManualGating)</code>
 
-If you want to plot the cytogram with clustered populations, use the following function:
+4) To plot the cytogram with clustered populations, use the following function:
 
 <code> opp$pop <- vct</code>
 
