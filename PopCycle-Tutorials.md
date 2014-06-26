@@ -37,7 +37,7 @@ In the R session, type:
 
 <code>opp <- filter.notch(evt, notch=notch, width=0.5)</code>
 
-<code> setGateParams(opp, popname='beads', para.x='chl_small', para.y='pe')</code> Gating parameters for beads, used as internal standard. This is the first population to be gated
+<code>setGateParams(opp, popname='beads', para.x='chl_small', para.y='pe')</code> Gating parameters for beads, used as internal standard. This is the first population to be gated
 
 <code>setGateParams(opp, popname='synecho', para.x='fsc_small', para.y='pe')</code> Gating parameters for Synechococcus population. This population needs to be gated before you gate Prochlorococcus or picoeukaryote.
 
@@ -53,9 +53,9 @@ Similar to the setFilterParams function, setFilterParams saves the gating parame
 
 4) To plot the cytogram with clustered populations, use the following function:
 
-<code> opp$pop <- vct</code>
+<code>opp$pop <- vct</code>
 
-<code> par(mfrow=c(1,2))</code>
+<code>par(mfrow=c(1,2))</code>
 
 <code>plot.vct.cytogram(opp, para.x='fsc_small', para.y='chl_small')</code>
  
