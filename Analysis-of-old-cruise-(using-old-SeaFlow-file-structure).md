@@ -25,12 +25,12 @@ where `path/to/cruise.sfl` is the path of the new sfl file.
 
 * Then, type `> run.filter.v1('path/to/old_cruise')`
 
-2) If you don't want to redo to filtration step, but still want to create opp and vct table and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
+2) If you want to create the popcycle.db using existing opp files from the old cruise, perform this 2 steps:
 
 * Initialization step to set up gating parameters
 
 * Then, type `> run.gating.v1('path/to/old_cruise')`
 
-3) If you don't want to redo to filtration and classification step, but just want to create opp, vct table form the old cruise and perform aggregate statistics for every evt files from the old cruise and upload everything into popcycle.db, just type:
+3) If you want to create the popcycle.db using existing opp and vct files from the old cruise, just type:
 
-* `> run.stats.v1('path/to/cruise/julian_day/opp_files')`
+* `> run.stats.v1('path/to/old_cruise')`
