@@ -16,6 +16,8 @@
 > sfl$FILE.DURATION <- 180
 > write.delim(sfl, "path/to/cruise.sfl")
 ```
+where `path/to/cruise.sfl` is the path of the new sfl file.
+
 Then, in a text editor, replace "." by " " in the header of the CRUISE.SFL and save the file.
 
 4) Use the sfl uploader to upload the file into the database. To do that, load the fix_sfl library in python and run the bulk upload function:
@@ -25,8 +27,6 @@ $ python
 $ import fix_sfl as fs
 $ fs.insert_file_bulk('path/to/cruise.sfl') 
 ```
-where `path/to/cruise.sfl` is the path of the new sfl file.
-
 
 5) Check how many rows from cruise.sfl were loaded into popcycle.db
 ```sh
