@@ -7,6 +7,7 @@
 First we need to format the SDS.TAB file to be compatible with the database entries.
 
 1. Start an R session and remove duplicate file name, if any, then add a column for the file duration:
+
 ```r
 > sds <- read.delim('path/to/sds.tab')
 > id <- which(duplicated(sds[,c("day","file")]) == TRUE)
