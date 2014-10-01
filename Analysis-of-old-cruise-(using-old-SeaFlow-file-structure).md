@@ -18,6 +18,12 @@ $ fs.insert_file_bulk('path/to/cruise.sfl')
 where `path/to/cruise.sfl` is the path of the new sfl file.
 
 
+4. Check how many rows from cruise.sfl were loaded into popcycle.db
+```sh
+$ sqlite3 path/to/popcycle.db
+$ SELECT COUNT(*) FROM sfl;
+```
+
 ### Play
 1) To Filter opp, create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
 
