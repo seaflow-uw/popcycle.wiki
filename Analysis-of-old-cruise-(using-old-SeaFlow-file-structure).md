@@ -5,13 +5,15 @@
 ### Conversion of sds to sfl file and upload into popcycle.db
 
 First we need to format the SDS.TAB file to be compatible with the database entries.
-1.  Start an R session and remove duplicate file name, if any:
-`> sds <- read.delim('path/to/sds.tab')
+
+1.  Start an R session and remove duplicate file name, if any, then add a column for the file duration:
+```r
+> sds <- read.delim('path/to/sds.tab')
 > id <- which(duplicated(sds[,c("day","file")]) == TRUE)
-> if(id > 0) sds <- sds[-id,]'
-2. Then add a column for the file duration
-`> sds$FILE.DURATION <- 180`
-3. In a text editor, replace "." by " " in the header of the SDS.TAB and save the file.
+> if(id > 0) sds <- sds[-id,]
+> sds$FILE.DURATION <- 180
+```
+2. In a text editor, replace "." by " " in the header of the SDS.TAB and save the file.
 
 Now you are ready to convert the SDS.TAB into CRUISE.SFL
 
