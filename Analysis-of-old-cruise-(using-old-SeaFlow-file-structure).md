@@ -13,6 +13,7 @@ First we need to format the SDS.TAB file to be compatible with the database entr
 > if(id > 0) sds <- sds[-id,]
 > sds$FILE.DURATION <- 180
 ```
+
 2. In a text editor, replace "." by " " in the header of the SDS.TAB and save the file.
 
 Now you are ready to convert the SDS.TAB into CRUISE.SFL
