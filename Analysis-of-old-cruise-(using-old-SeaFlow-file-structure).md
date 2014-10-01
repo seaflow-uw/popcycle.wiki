@@ -4,7 +4,7 @@
 
 ### Conversion of sds to sfl file and upload into popcycle.db
 
-First we need to format the SDS.TAB file to be compatible with the database entries.
+* First we need to format the SDS.TAB file to be compatible with the database entries.
 
 1. Start an R session and remove duplicate file name, if any, then add a column for the file duration:
 ```r
@@ -15,7 +15,7 @@ First we need to format the SDS.TAB file to be compatible with the database entr
 ```
 2. In a text editor, replace "." by " " in the header of the SDS.TAB and save the file.
 
-Now you are ready to convert the SDS.TAB into CRUISE.SFL
+* Now you are ready to convert the SDS.TAB into CRUISE.SFL
 
 1. Open the terminal and go to path/to/popcyle_repository/executable_scripts
 
