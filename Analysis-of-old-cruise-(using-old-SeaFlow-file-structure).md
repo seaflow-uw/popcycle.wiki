@@ -50,4 +50,4 @@ $ SELECT COUNT(*) FROM sfl;
 
 3) If you want to create the popcycle.db using existing opp and vct files from the old cruise, just type:
 
-* `> run.stats.v1('path/to/old_cruise')`
+`> run.stats.v1('path/to/old_cruise')`
