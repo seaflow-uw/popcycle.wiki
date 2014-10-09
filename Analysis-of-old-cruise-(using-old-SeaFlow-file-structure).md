@@ -34,18 +34,18 @@ $ SELECT COUNT(*) FROM sfl;
 
 
 ### Play
-1) To Filter opp, create vct and perform aggregate statistics for every evt files from the cruise and upload everything into popcycle.db, perform this 2 steps:
+1) To Filter opp from evt files and upload into popcycle.db, perform this 2 steps:
 
-* Initialization step to set up both filter and gating parameters
+* Initialization step to set up filter parameters
 
 * Then, type `> run.filter.v1('path/to/old_cruise')`
 
-2) If you want to create the popcycle.db using existing opp files from the old cruise, perform this 2 steps:
+2) If you want to gate populations using pop from the popcycle.db, perform this 2 steps:
 
 * Initialization step to set up gating parameters
 
 * Then, type `> run.gating.v1('path/to/old_cruise')`
 
-3) If you want to create the popcycle.db using existing opp and vct files from the old cruise, just type:
+3) If you want to create summary table from the popcycle.db, just type:
 
 `> run.stats.v1('path/to/old_cruise')`
