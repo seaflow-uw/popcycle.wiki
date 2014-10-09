@@ -40,12 +40,12 @@ $ SELECT COUNT(*) FROM sfl;
 
 * Then, type `> run.filter.v1('path/to/old_cruise')`
 
-2) If you want to gate populations using pop from the popcycle.db, perform this 2 steps:
+2) To Gate populations using pop from the popcycle.db, perform this 2 steps:
 
 * Initialization step to set up gating parameters
 
 * Then, type `> run.gating.v1('path/to/old_cruise')`
 
-3) If you want to create summary table from the popcycle.db, just type:
+3) To create a summary table from the popcycle.db, just type:
 
 `> run.stats.v1('path/to/old_cruise')`
