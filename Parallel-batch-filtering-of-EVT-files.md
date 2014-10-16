@@ -1,3 +1,5 @@
+## Running the analysis
+
 The bottleneck when re-analyzing a cruise is filtering particles in EVT files down to OPP data.  It's possible to speed this process up by using more than one core.
 
 First load the library and setup the EVT data location, project directory, and cruise name.
