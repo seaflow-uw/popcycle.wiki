@@ -19,6 +19,6 @@ evt.files <- get.evt.list()
 evt.files.without.opp <- filter.evt.files.parallel(evt.files[1:10], 1.2, .5, cores=2)
 ```
 
-OPP data and OPP-to-EVT ratios should now be available in the sqlite database.
+OPP data and OPP-to-EVT ratios should now be available in the sqlite database.  This step can be repeated again and new OPP data will be added to the current database, for example if you wanted to filter the next ten EVT files.
 
 If for any reason you want to start the analysis over from a fresh database, you can use `reset.db()` to reset the sqlite database.
