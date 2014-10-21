@@ -8,17 +8,7 @@
 
 2) Type `python sds_to_sfl.py path/to/sds.tab path/to/cruise.sfl` where `path/to/sds.tab` is the path to the sds file you want to convert (use the concatenated sds.tab file, not the sds file of each single day), and `path/to/cruise.sfl` is the path where you want to save the new sfl file.
 
-3) We need to format the cruise.sfl file to be compatible with the (poorly written) sfl uploader. Start an R session and remove duplicate file name, if any, then add a column for the file duration:
-```r
-> sfl <- read.delim('path/to/cruise.sfl')
-> id <- which(duplicated(sfl[,c("day","file")]) == TRUE)
-> if(id > 0) sds <- sfl[-id,]
-> sfl$FILE.DURATION <- 180
-> write.delim(sfl, "path/to/cruise.sfl")
-```
-where `path/to/cruise.sfl` is the path of the new sfl file. Then, in a text editor, replace "." by " " in the header of the CRUISE.SFL and save the file.
-
-4) Use the sfl uploader to upload the file into the database. To do that, load the fix_sfl library in python and run the bulk upload function:
+3) Use the sfl uploader to upload the file into the database. To do that, load the fix_sfl library in python and run the bulk upload function:
 
 ```sh
 $ python
@@ -26,7 +16,7 @@ $ import fix_sfl as fs
 $ fs.insert_file_bulk('path/to/cruise.sfl') 
 ```
 
-5) Check how many rows from cruise.sfl were loaded into popcycle.db
+4) Check how many rows from cruise.sfl were loaded into popcycle.db
 ```sh
 $ sqlite3 path/to/popcycle.db
 $ SELECT COUNT(*) FROM sfl;
