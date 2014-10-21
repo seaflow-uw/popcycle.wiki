@@ -2,7 +2,7 @@
 
 The bottleneck when re-analyzing a cruise is filtering particles in EVT files down to OPP data.  It's possible to speed this process up by using more than one core.
 
-First load the library and setup the EVT data location, project directory, and cruise name.
+First load the library and setup the EVT data location, project directory, and cruise name. Project directory for `set.project.location` must be new- it will not rewrite if already in existence.  
 
 ```R
 library(popcycle)
