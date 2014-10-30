@@ -1,4 +1,4 @@
-# Installation (only for OSX computer)
+# Installation (only for OSX)
 1. Download the .zip file of the entire popcycle repository into your computer.
 
 2. Unzip the file
