@@ -20,6 +20,13 @@ $ cp ~/popcyle-master/computer/* ~
 ```
 This will install all the files necessary to set up the `cron` jobs and more... 
 
+5. Share evt folder of the SeaFlow PC computer (path....)
+
+6. Then back to Mac computer, mount a disk to access all the SeaFlow files.
+```sh
+$ mount blablaa
+```
+
 # Initialization
 Once the SeaFlow instrument is collecting some seawater samples, set the parameters for the real-time analysis
 
@@ -95,4 +102,3 @@ In the R session, type:
 
 Now that the filter and gating parameters are set, you can tell the computer to apply the filter and gating parameters after each new file collected by the instrument. To do that, you will need to edit the `crontab` table to 
  To be continued...
-
