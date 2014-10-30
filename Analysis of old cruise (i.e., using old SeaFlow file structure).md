@@ -1,8 +1,6 @@
-# ReAnalyze cruises
+# Analyze cruises from previous SeaFlow file structure
 
-## From previous SeaFlow file structure
-
-### Conversion of sds to sfl file and upload into popcycle.db
+## Conversion of sds to sfl file and upload into popcycle.db
 
 1) Open the terminal and go to path/to/popcyle_repository/executable_scripts
 
@@ -23,7 +21,7 @@ $ SELECT COUNT(*) FROM sfl;
 ```
 
 
-### Play
+## Play
 1) To Filter opp from evt files and upload into popcycle.db, perform this 2 steps:
 
 * Initialization step to set up filter parameters
