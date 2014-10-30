@@ -15,3 +15,11 @@ This creates all the necessary directories, the popcycle database (`popcycle.db`
 WARNINGS: The setup process creates a popcycle directory in `~/popcycle`. This is different from the popcycle repository. 
 
 4. 
+
+
+
+
+library(popcycle)
+set.evt.location("~/sample-evt")
+set.project.location("~/filter-demo")
+set.cruise.id("foo")
