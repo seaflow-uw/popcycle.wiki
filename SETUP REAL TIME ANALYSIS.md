@@ -102,3 +102,82 @@ In the R session, type:
 
 Now that the filter and gating parameters are set, you can tell the computer to apply the filter and gating parameters after each new file collected by the instrument. To do that, you will need to edit the `crontab` table to 
  To be continued...
+
+
+
+# Play
+
+Now that the filter and gating parameters are set, clic PLAY! Use the wrapping function 'evaluate.last.evt' 1) apply the filter and gating parameters for every new evt files collected by the instrument and 2) generate aggregate statistics for each population. 
+
+    ```r
+    evaluate.last.evt()
+    ```
+
+Here are the 6 steps that the wrapping function is performing. This is for your information but you don't need to execute each of these steps, `evaluate.last.evt()` is doing it all for you!
+
+1. First, popcycle loads the filter parameters
+
+    ```r
+    params <- read.csv(paste(param.filter.location,"filter.csv", sep='/'))
+    ```
+2. Filter opp using the `filter.notch` function
+
+    ```r
+    opp <- filter.evt(evt, filter.notch, width = params$width, notch = params$notch)
+    ```
+3. Upload the opp into the database (and saving the cruise ID and the file name for each particle)
+
+    ```r
+    upload.opp(opp.to.db.opp(opp, cruise.id, file.name))
+    # where `file.name` represent the filename of the last evt file (using `get.latest.file.with.day()` function).
+    ```
+
+4. Apply the gating parameters defined by the manual method for each population
+
+    ```r
+    vct <- classify.opp(opp, ManualGating) 
+    ```
+5. Upload the particle assignment into the database (and saving the cruise ID and the file name for each particle).
+
+    ```r
+    upload.vct(vct.to.db.vct(vct, cruise.id, file.name, 'Manual Gating'))
+    ```
+    
+6. Finally, popcycle will performs aggregate statistics for each population. To calculate cell abundance, we need to know the flow rate and acquisition time of the instrument for each file as well as the opp/evt ratio. Informations related to the instrument are automatically recorded in SeaFlow Log files (.sfl) and stored in a table called 'sfl' in the database. The opp/evt ratio is also stored in a table called 'opp_evt_ratio' in the database. Aggregate statistics are then calculated and recorded in a table called 'stats' in the database.
+
+    ```r
+    insert.stats.for.file(file.name)
+    ```
+    
+# Visualization
+Data generated for every file can be visualize using a set of functions:
+
+1. To plot the filter steps
+
+    ```r
+    plot.filter.cytogram.by.file(file.name)
+    ```
+
+2. To plot opp
+
+    ```r
+    plot.cytogram.by.file(file.name)
+    ```
+
+3. To plot vct
+
+    ```r
+    plot.vct.cytogram.by.file(file.name)
+    ```
+
+4. To plot aggregate statistics, for instance, cell abundance the cyanobacteria "Synechococcus" population on a map or over time
+
+    ```r
+    stat <- get.stat.table() # to load the aggregate statistics
+    plot.map(stat, pop='synecho', param='abundance') 
+    plot.time(stat, pop='synecho', param='abundance')
+    ```
+
+    But you can plot any parameter/population, just make sure their name match the one in the 'stat' table... 
+
+    FYI, type `colnames(stat)` to know which parameters are available in the 'stat' table,  and `unique(stat$pop)` to know the name of the different populations.
