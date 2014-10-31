@@ -8,21 +8,21 @@ $ git clone https://github.com/uwescience/popcycle.git popcycle-master
 
 This will create a popcycle-master folder in the root of the computer
 
-3. Install popcycle package and its dependencies, such as `RSQLite` and `splancs` packages if they are not already installed.
+2. Install popcycle package and its dependencies, such as `RSQLite` and `splancs` packages if they are not already installed.
 
 ```sh
 $ Rscript ~/popcyle-master/setup.R
 ```
   
-4. Then copy the `computer` folder in `popcycle-master` to the root
+3. Then copy the `computer` folder in `popcycle-master` to the root
 ```sh
 $ cp ~/popcyle-master/computer/* ~
 ```
 This will install all the files necessary to set up the `cron` jobs and more... 
 
-5. Share evt folder of the SeaFlow PC computer (path....)
+4. Share evt folder of the SeaFlow PC computer (path....)
 
-6. Then back to Mac computer, mount a disk to access all the SeaFlow files.
+5. Then back to Mac computer, mount a disk to access all the SeaFlow files.
 ```sh
 $ mount blablaa
 ```
