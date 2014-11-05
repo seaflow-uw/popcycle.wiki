@@ -1,40 +1,41 @@
 # Installation (only for OSX)
-1. Clone the popcycle git repository into your computer. For that, open the terminal and type
+1. Clone the popcycle git repository into your computer. This will create a popcycle-master folder in the root of the computer. Open the terminal and type
 
-```sh
-$ cd ~
-$ git clone https://github.com/uwescience/popcycle.git popcycle-master
-```
+ ```sh
+ $ cd ~
+ $ git clone https://github.com/uwescience/popcycle.git popcycle-master
+ ```
 
-This will create a popcycle-master folder in the root of the computer
+2. Install popcycle package and its dependencies, such as `RSQLite` and `splancs` packages if they are not already installed
 
-2. Install popcycle package and its dependencies, such as `RSQLite` and `splancs` packages if they are not already installed.
+ ```sh
+ $ cd ~/popcyle-master/
+ $ Rscript setup.R
+ ```
 
-```sh
-$ cd ~/popcyle-master/
-$ Rscript setup.R
-```
-  
-3. Then copy the `computer` folder from `popcycle-master` to the root
+3. Then copy the `computer` folder from `popcycle-master` to the root to install all the files necessary to set up the `cron` jobs and more.
 
-```sh
-$ cp ~/popcyle-master/computer/* ~
-```
-This will install all the files necessary to set up the `cron` jobs and more... 
+ ```sh
+ $ cp ~/popcyle-master/computer/* ~
+ ```
 
 4. On the SeaFlow computer (not Mac mini), share that SeaFlow data folder.
-a. Open the Command Prompt window, click `Start`, point to `All Programs`, click `Accessories`, right-click `Command Prompt`, and then click `Run as administrator`.
-b. If the User Account Control dialog box appears, confirm that the action it displays is what you want, and then click `Yes`.
-c. Type:
 
-```sh
-$ net share evt=C:Users/seaflow/Desktop/seaflow/datafiles/evt
-```
+    * Open the Command Prompt window, click `Start`, point to `All Programs`, click `Accessories`, right-click `Command Prompt`, and then click `Run as administrator`.
+
+    * If the User Account Control dialog box appears, confirm that the action it displays is what you want, and then click `Yes`.
+
+    * Type:
+    ```sh
+    $ net share evt=C:Users/seaflow/Desktop/seaflow/datafiles/evt
+    ```
 
 5. Then back to Mac computer, mount a disk to access all the SeaFlow files.
-```sh
-$ mount -t smbfs //user@your.samba.server/evt /Volumes/evt
-```
+
+ ```sh
+ $ mount -t smbfs //user@your.samba.server/evt /Volumes/evt
+ ```
+
 
 
 # Initialization
@@ -115,6 +116,6 @@ Now that the filter and gating parameters are set, you can tell the computer to 
 # Visualization
 All plots can be visualized in the web browser. To do so, type in the terminal:
 
-```sh
-$ open ~/*html
-```
+ ```sh
+ $ open ~/*html
+ ```
