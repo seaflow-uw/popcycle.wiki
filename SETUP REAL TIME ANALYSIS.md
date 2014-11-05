@@ -11,21 +11,31 @@ This will create a popcycle-master folder in the root of the computer
 2. Install popcycle package and its dependencies, such as `RSQLite` and `splancs` packages if they are not already installed.
 
 ```sh
-$ Rscript ~/popcyle-master/setup.R
+$ cd ~/popcyle-master/
+$ Rscript setup.R
 ```
   
-3. Then copy the `computer` folder in `popcycle-master` to the root
+3. Then copy the `computer` folder from `popcycle-master` to the root
+
 ```sh
 $ cp ~/popcyle-master/computer/* ~
 ```
 This will install all the files necessary to set up the `cron` jobs and more... 
 
-4. Share evt folder of the SeaFlow PC computer (path....)
+4. On the SeaFlow computer (not Mac mini), share that SeaFlow data folder.
+a. Open the Command Prompt window, click `Start`, point to `All Programs`, click `Accessories`, right-click `Command Prompt`, and then click `Run as administrator`.
+b. If the User Account Control dialog box appears, confirm that the action it displays is what you want, and then click `Yes`.
+c. Type:
+
+```sh
+$ net share evt=C:Users/seaflow/Desktop/seaflow/datafiles/evt
+```
 
 5. Then back to Mac computer, mount a disk to access all the SeaFlow files.
 ```sh
-$ mount blablaa
+$ mount -t smbfs //user@your.samba.server/evt /Volumes/evt
 ```
+
 
 # Initialization
 Once the SeaFlow instrument is collecting some seawater samples, set the parameters for the real-time analysis
@@ -100,84 +110,11 @@ In the R session, type:
 
 # Play
 
-Now that the filter and gating parameters are set, you can tell the computer to apply the filter and gating parameters after each new file collected by the instrument. To do that, you will need to edit the `crontab` table to 
- To be continued...
+Now that the filter and gating parameters are set, you can tell the computer to apply the filter and gating parameters after each new file collected by the instrument. To do that, you will need to edit the `crontab` table to tell the computer to execute every three minutes the wrapping function `evaluate.last.evt()`that will automatically   apply the filter and gating parameters for every new evt files and generate aggregate statistics for each population.
 
-
-
-# Play
-
-Now that the filter and gating parameters are set, clic PLAY! Use the wrapping function 'evaluate.last.evt' 1) apply the filter and gating parameters for every new evt files collected by the instrument and 2) generate aggregate statistics for each population. 
-
-    ```r
-    evaluate.last.evt()
-    ```
-
-Here are the 6 steps that the wrapping function is performing. This is for your information but you don't need to execute each of these steps, `evaluate.last.evt()` is doing it all for you!
-
-1. First, popcycle loads the filter parameters
-
-    ```r
-    params <- read.csv(paste(param.filter.location,"filter.csv", sep='/'))
-    ```
-2. Filter opp using the `filter.notch` function
-
-    ```r
-    opp <- filter.evt(evt, filter.notch, width = params$width, notch = params$notch)
-    ```
-3. Upload the opp into the database (and saving the cruise ID and the file name for each particle)
-
-    ```r
-    upload.opp(opp.to.db.opp(opp, cruise.id, file.name))
-    # where `file.name` represent the filename of the last evt file (using `get.latest.file.with.day()` function).
-    ```
-
-4. Apply the gating parameters defined by the manual method for each population
-
-    ```r
-    vct <- classify.opp(opp, ManualGating) 
-    ```
-5. Upload the particle assignment into the database (and saving the cruise ID and the file name for each particle).
-
-    ```r
-    upload.vct(vct.to.db.vct(vct, cruise.id, file.name, 'Manual Gating'))
-    ```
-    
-6. Finally, popcycle will performs aggregate statistics for each population. To calculate cell abundance, we need to know the flow rate and acquisition time of the instrument for each file as well as the opp/evt ratio. Informations related to the instrument are automatically recorded in SeaFlow Log files (.sfl) and stored in a table called 'sfl' in the database. The opp/evt ratio is also stored in a table called 'opp_evt_ratio' in the database. Aggregate statistics are then calculated and recorded in a table called 'stats' in the database.
-
-    ```r
-    insert.stats.for.file(file.name)
-    ```
-    
 # Visualization
-Data generated for every file can be visualize using a set of functions:
+All plots can be visualized in the web browser. To do so, type in the terminal:
 
-1. To plot the filter steps
-
-    ```r
-    plot.filter.cytogram.by.file(file.name)
-    ```
-
-2. To plot opp
-
-    ```r
-    plot.cytogram.by.file(file.name)
-    ```
-
-3. To plot vct
-
-    ```r
-    plot.vct.cytogram.by.file(file.name)
-    ```
-
-4. To plot aggregate statistics, for instance, cell abundance the cyanobacteria "Synechococcus" population on a map or over time
-
-    ```r
-    stat <- get.stat.table() # to load the aggregate statistics
-    plot.map(stat, pop='synecho', param='abundance') 
-    plot.time(stat, pop='synecho', param='abundance')
-    ```
-
-    But you can plot any parameter/population, just make sure their name match the one in the 'stat' table... 
-
-    FYI, type `colnames(stat)` to know which parameters are available in the 'stat' table,  and `unique(stat$pop)` to know the name of the different populations.
+```sh
+$ open ~/*html
+```
