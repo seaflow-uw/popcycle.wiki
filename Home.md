@@ -1,4 +1,4 @@
-We have created 4 tutorials:
+The wiki contains 4 tutorials so far:
 
 [1. Set up real-time analysis](https://github.com/uwescience/popcycle/wiki/1.-Setup-REAL-TIME-analysis)
 
