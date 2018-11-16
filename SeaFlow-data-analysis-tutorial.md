@@ -1,12 +1,5 @@
 Popcycle
 ========
-The Popcycle pipeline performs 3 different analyses:
-
-1. Filtration of **O**ptimally **P**ositioned **P**articles (**OPP**)
-2. Manual Gating of cytometric populations (**VCT**)
-3. Aggregate statistics for the different populations.
-
-The metadata and aggregated statistics for each step are saved into a SQL database using SQLite3 and the particle data is saved into gzip compressed binary and text files.
 
 # Installation
 First we need to satisfy some dependencies. Make sure Python 2.7 is installed with [Anaconda](https://www.continuum.io/downloads). Then install the `seaflowpy` Python package:
